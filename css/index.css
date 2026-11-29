@@ -327,6 +327,30 @@
     margin-bottom: 0;
 }
 
+/* Timeline list inside the about text - distinct color, single-line entries */
+.about-text .timeline-list {
+    margin-top: var(--spacing-lg);
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.about-text .timeline-list li {
+    color: var(--color-primary);        /* distinct from the about grid body text */
+    font-size: var(--font-size-md);
+    line-height: 1.4;
+    white-space: nowrap;                /* keep each entry on a single line */
+    padding-left: 0;                    /* no indentation, no dots */
+    position: relative;
+}
+
+.about-text .timeline-date {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);           /* near-white so the dates stand out */
+}
+
 .skills-list {
     display: flex;
     flex-wrap: wrap;
@@ -934,6 +958,10 @@
 
     .about-image {
         margin: 0 auto;
+    }
+
+    .about-text .timeline-list li {
+        white-space: normal; /* allow wrapping on small screens to avoid overflow */
     }
 
     .work-header {
