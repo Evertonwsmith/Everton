@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everton Smith</title>
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body>
+    <div id="main" class="main">
+        <div id="hero">
+            <h1>Everton Smith</h1>
+            <h2>EET Student | BSc in Comp Sci</h2>
+        </div>
+        <div id="holder">
+            <div id="add-contact-btn" class="selection">Add Contact</div>
+            <a href="mailto:evertonsmith.elec@gmail.com">
+                <div class="selection">Email Now</div>
+            </a>
+            <a href="https://linkedin.com/in/evertonsmith">
+                <div class="selection">LinkedIn</div>
+            </a>
+            <a href="https://evertonwsmith.github.io/Everton/">
+                <div class="selection">Website</div>
+            </a>
+            <a href="https://github.com/evertonwsmith">
+                <div class="selection">GitHub</div>
+            </a>
+        </div>
+    </div>
+</body>
+<script>
+    const contact = {
+        firstName: "Everton",
+        lastName: "Smith",
+        org: "SAIT — Electrical Engineering Technology",
+        title: "EET Student | BSc in Comp Sci",
+        phone: "+1-250-469-4597",
+        email: "evertonsmith.elec@gmail.com",
+        url: "https://evertonwsmith.github.io/Everton/"
+    };
+
+    function downloadVCard(data) {
+        const vcard = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            `N:${data.lastName};${data.firstName};;;`,
+            `FN:${data.firstName} ${data.lastName}`,
+            `ORG:${data.org}`,
+            `TITLE:${data.title}`,
+            `TEL;TYPE=CELL,VOICE:${data.phone}`,
+            `EMAIL;TYPE=PREF,INTERNET:${data.email}`,
+            `URL:${data.url}`,
+            "END:VCARD"
+        ].join("\r\n");
+
+        const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${data.firstName}_${data.lastName}.vcf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Release object URL after download starts
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("add-contact-btn").addEventListener("click", () => {
+        downloadVCard(contact);
+    });
+</script>
+
+</html>
