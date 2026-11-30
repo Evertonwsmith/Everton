@@ -11,17 +11,24 @@ h1 {
 }
 
 h2 {
-    font-size: 1.5rem;
+    font-size: 1rem;
     margin: 0;
-    color: #ffffff;
-}       
+    color: #e1ffe0;
+}
+
+#hero {
+    text-align: center;
+}
 
 #main {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 16px;
+    box-sizing: border-box;
     background-color: #3e4d3c;
 }
 
@@ -38,11 +45,14 @@ a {
 }
 
 .selection {
-    display: block;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
     width: 200px;
-    padding: 15px;
+    padding: 10px;
     margin: 10px;
-    text-align: center;
+    text-align: left;
     background-color: #ffffff;
     color: #000000;
     text-decoration: none;
@@ -51,7 +61,10 @@ a {
     font-size: 20px;
     letter-spacing: 1px;
 }
-
+.selection p {
+    margin: 0;
+    padding-left: 10px;
+}
 .selection:hover {
     background-color: #e0e0e0;
 }
