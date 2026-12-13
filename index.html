@@ -14,6 +14,7 @@
 
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/index.css">
+    <script src="https://kit.fontawesome.com/2622102ac5.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -31,7 +32,7 @@
                 <ul>
                     <li><a href="#home" class="nav-link" aria-current="page">Home</a></li>
                     <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#work" class="nav-link">Work</a></li>
+                    <li><a href="#work" class="nav-link">Experience</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
                 </ul>
             </nav>
@@ -62,14 +63,19 @@
                 </div>
 
                 <div class="hero-links">
-                    <a href="https://www.linkedin.com/in/evertonwsmith/" target="_blank" rel="noopener noreferrer">
-                        LinkedIn
+                    <a href="landing.html" aria-label="Download vCard contact">
+                        <i class="fa-solid fa-address-card" aria-hidden="true"></i> Add Contact
                     </a>
-                    <a href="mailto:evertonsmith.elec@gmail.com">
-                        Email
+                    <a href="mailto:evertonsmith.elec@gmail.com" aria-label="Email Everton Smith">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email
                     </a>
-                    <a href="https://www.github.com/evertonwsmith" target="_blank" rel="noopener noreferrer">
-                        GitHub
+                    <a href="https://www.linkedin.com/in/evertonwsmith/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn profile">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/evertonwsmith" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub profile">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
                     </a>
                 </div>
             </div>
@@ -231,7 +237,7 @@
 
                     <article class="project-card">
                         <div class="card-image">
-                            <img src="assets/photos/car1.jpg" alt="Project Preview" class="card-image-content">
+                            <img src="assets/images/car1.jpg" alt="Project Preview" class="card-image-content">
                         </div>
 
                         <div class="card-body">
@@ -271,7 +277,7 @@
                             <p class="card-description">Previous version of this portfolio built with HTML, CSS and
                                 vanilla JS.</p>
                             <div class="card-links">
-                                <a href="Version 1.0/EvertonWebsite/index.html"
+                                <a href="archive/Version 1.0/EvertonWebsite/index.html"
                                     class="card-link card-link--source">View</a>
                             </div>
                         </div>
@@ -389,6 +395,54 @@
     </footer>
 
     <script src="js/main.js"></script>
+
+    <script>
+        /* vCard download (Add Contact) - mirrors landing.html contact feature */
+        const contact = {
+            firstName: "Everton",
+            lastName: "Smith",
+            org: "SAIT — Electrical Engineering Technology",
+            title: "EET Student | BSc in Comp Sci",
+            phone: "+1-250-469-4597",
+            email: "evertonsmith.elec@gmail.com",
+            url: "landing.html"
+        };
+
+        function downloadVCard(data) {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                `N:${data.lastName};${data.firstName};;;`,
+                `FN:${data.firstName} ${data.lastName}`,
+                `ORG:${data.org}`,
+                `TITLE:${data.title}`,
+                `TEL;TYPE=CELL,VOICE:${data.phone}`,
+                `EMAIL;TYPE=PREF,INTERNET:${data.email}`,
+                `URL:${data.url}`,
+                "END:VCARD"
+            ].join("\r\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `${data.firstName}_${data.lastName}.vcf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        const addContactBtn = document.querySelector('a[href="landing.html"]');
+        if (addContactBtn) {
+            addContactBtn.addEventListener("click", (event) => {
+                event.preventDefault();
+                downloadVCard(contact);
+            });
+        }
+    </script>
 </body>
 
 </html>

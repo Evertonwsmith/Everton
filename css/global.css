@@ -1,6 +1,6 @@
 /*
   ================================================================
-  GLOBAL STYLES - Modern Minimalist Design
+  GLOBAL STYLES - Matched to landing.html design
   ================================================================
   This file contains:
 
@@ -16,24 +16,24 @@
 */
 :root {
     /* ================================================================
-       COLOR PALETTE - Modern Minimalist
-       - Refined dark scheme with subtle green accent
-       - Soft, muted tones for elegance
-       - Adjusted for WCAG AA readability on body text
+       COLOR PALETTE - Matched to landing.html (muted green theme)
+       - Background #3e4d3c matching landing.html
+       - Soft green accent #64ff9a
+       - Text #ffffff / #e1ffe0 matching landing.html
     ================================================================
     */
     --color-primary: #64ff9a;         /* Soft vibrant green accent */
     --color-secondary: #4ade80;       /* Slightly deeper green */
-    --color-text: #f1f5f9;            /* Near-white primary text (high contrast) */
-    --color-text-light: #cbd5e1;      /* Secondary text - softer but still readable */
-    --color-text-muted: #94a3b8;      /* Muted captions/labels (WCAG AA on dark bg) */
-    --color-text-body: #e2e8f0;       /* Body copy - softer than headings for comfortable reading */
-    --color-bg: #0a0f1a;              /* Very dark navy/charcoal */
-    --color-bg-alt: #111827;          /* Slightly lighter dark */
-    --color-surface: #1a2332;         /* Card/component surface */
-    --color-surface-hover: #1e293b;   /* Hover state */
-    --color-border: #1e293b;          /* Subtle borders */
-    --color-border-light: #334155;    /* Lighter border for hover */
+    --color-text: #ffffff;            /* Primary text - white, matches landing.html h1 */
+    --color-text-light: #c8e6c9;      /* Secondary text - soft green */
+    --color-text-muted: #9bbb9b;      /* Muted captions/labels */
+    --color-text-body: #e1ffe0;       /* Body copy - matches landing.html h2 */
+    --color-bg: #3e4d3c;              /* Landing green background #3e4d3c */
+    --color-bg-alt: #324030;          /* Slightly darker green for alternating sections */
+    --color-surface: #445644;         /* Card/component surface */
+    --color-surface-hover: #4d604d;   /* Hover state */
+    --color-border: #5a705a;          /* Subtle borders */
+    --color-border-light: #7a907a;    /* Lighter border for hover */
     --color-accent: #64ff9a;          /* Highlight/accent */
     --color-link: #64ff9a;
     --color-link-hover: #a7f3d0;
@@ -42,9 +42,7 @@
        TYPOGRAPHY
     ================================================================
     */
-    --font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-family: Helvetica, sans-serif;
     --font-size-base: 16px;
     --font-size-xs: 0.75rem;     /* 12px */
     --font-size-sm: 0.875rem;    /* 14px */
@@ -149,15 +147,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Import Inter font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* If Inter doesn't load, fall back to system stack */
-@supports (font-variation-settings: normal) {
-    body {
-        font-family: 'Inter var', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    }
-}
 
 h1, h2, h3, h4, h5, h6 {
     line-height: var(--heading-line-height);
